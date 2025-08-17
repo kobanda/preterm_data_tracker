@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.core.mail import send_mail
 from django.conf import settings
-from tracking.models import Participant, User
+from tracking.models import Participant, CustomUser
 
 class Command(BaseCommand):
     help = 'Send RO reminders for data downloads based on days remaining'
@@ -11,7 +11,7 @@ class Command(BaseCommand):
         for p in participants:
             days = p.days_remaining()
             if days in [0, 1]:
-                ros = User.objects.filter(role='RO', site=p.site, is_active=True)
+                ros = CustomUser.objects.filter(role='RO', site=p.site, is_active=True)
                 for ro in ros:
                     if days == 1:
                         subject = f"Reminder: Data download for {p.study_id} tomorrow"
