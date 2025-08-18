@@ -1,6 +1,8 @@
 {% extends "tracking/base.html" %}
 {% load static %}
 
+{% block back_button %}{% endblock %}
+
 {% block content %}
 <style>
   body {
@@ -138,12 +140,11 @@
 
 <div class="container d-flex justify-content-center align-items-center" style="min-height: 85vh;">
   <div class="login-card">
-    <!-- Top logo -->
-    <img src="{% static 'images/logo.jpg' %}" alt="Main Logo" class="logo-top">
+    <!-- Partner logo at top -->
+    <img src="{% static 'images/partner_logo.png' %}" alt="Partner Logo" class="logo-top">
 
     <h3>Preterm Data Tracker</h3>
 
-    <!-- Wrong password messages -->
     {% if form.errors %}
       <div class="alert alert-danger" role="alert">
         <strong>Login failed:</strong> Please check your username and password.
@@ -173,8 +174,8 @@
       New here? <a href="{% url 'tracking:signup' %}">Create an account</a>
     </div>
 
-    <!-- Bottom logo -->
-    <img src="{% static 'images/partner_logo.png' %}" alt="Partner Logo" class="logo-bottom">
+    <!-- Main logo at bottom -->
+    <img src="{% static 'images/logo.jpg' %}" alt="Main Logo" class="logo-bottom">
   </div>
 </div>
 {% endblock %}

@@ -199,7 +199,7 @@ class ROloginView(LoginView):
 @login_required
 def custom_logout_view(request):
     logout(request)
-    messages.warning(request, "You logged out successfully")
+    #messages.warning(request, "You logged out successfully")
     return redirect('tracking:ra_login')
 
 

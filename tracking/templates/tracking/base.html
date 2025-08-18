@@ -113,11 +113,13 @@
     {% endif %}
 </div>
 
-<!-- MAIN CONTENT WITH BACK BUTTON AT TOP -->
+<!-- MAIN CONTENT WITH OPTIONAL BACK BUTTON -->
 <div class="content-wrapper">
-    <div class="mb-3">
-        {% include "tracking/components/back_button.html" %}
-    </div>
+    {% block back_button %}
+        <div class="mb-3">
+            {% include "tracking/components/back_button.html" %}
+        </div>
+    {% endblock %}
     {% block content %}{% endblock %}
 </div>
 

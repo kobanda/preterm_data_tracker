@@ -18,7 +18,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'widget_tweaks',
     'tracking',
-    'django_crontab',  # ✅ Added for scheduled notifications
+    'django_crontab',
 ]
 
 AUTH_USER_MODEL = 'tracking.CustomUser'
@@ -60,36 +60,37 @@ DATABASES = {
 }
 
 AUTH_PASSWORD_VALIDATORS = [
-    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',},
-    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',},
-    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',},
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# ✅ Use Nairobi timezone
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'Africa/Nairobi'
 USE_I18N = True
 USE_TZ = True
 
+# Static files (CSS, JavaScript, Images)
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [BASE_DIR / "static"]
+STATICFILES_DIRS = [BASE_DIR / "static"]           # Your source static files
+STATIC_ROOT = BASE_DIR / "staticfiles"             # Where collectstatic will gather static files
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 SESSION_COOKIE_AGE = 600          # 10 minutes
-SESSION_SAVE_EVERY_REQUEST = True # sliding expiry based on activity
+SESSION_SAVE_EVERY_REQUEST = True  # sliding expiry based on activity
 
-# Email settings for real email sending
+# Email settings
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'                # Gmail SMTP server
+EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_USE_TLS = True
 EMAIL_PORT = 587
-EMAIL_HOST_USER = 'barnes.okoth@gmail.com'   # your email
+EMAIL_HOST_USER = 'barnes.okoth@gmail.com'
 EMAIL_HOST_PASSWORD = 'ljet xecf wnns wxtk'  # Gmail App Password
 DEFAULT_FROM_EMAIL = 'barnes.okoth@gmail.com'
 
-# ---------- Cron job for daily RO reminders ----------
+# Cron job for daily RO reminders
 CRONJOBS = [
     ('0 10 * * *', 'django.core.management.call_command', ['send_ro_reminders'])
 ]
